@@ -50,13 +50,17 @@ public class Main {
             if ( product2.getClass() == ElectronicProduct.class ) {
                 if (map.containsKey("Electronic")) {
                     map.put("Electronic", map.get("Electronic") + 1);
+                }else {
+
+                    map.put("Electronic", 1);
                 }
-                map.put("Electronic", 1);
             }else{
                 if (map.containsKey("Food")) {
                     map.put("Food", map.get("Food") + 1);
+                }else {
+
+                    map.put("Food", 1);
                 }
-                map.put("Food", 1);
             }
         }
 
