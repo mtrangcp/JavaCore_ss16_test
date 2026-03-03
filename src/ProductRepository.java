@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class ProductRepository implements IRepository<Product> {
     List<Product> listProduct = new ArrayList<>();
@@ -29,7 +30,8 @@ public class ProductRepository implements IRepository<Product> {
 
     @Override
     public Product findById(String id) {
-        Map<String,Product> mapProduct = new HashMap<>((Map) listProduct);
+        Map<String, Product> mapProduct = listProduct.stream()
+                .collect(Collectors.toMap(Product::getId, p -> p));
 
         return mapProduct.get(id);
     }
