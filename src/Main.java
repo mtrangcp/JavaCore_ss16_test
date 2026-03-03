@@ -32,6 +32,7 @@ public class Main {
 
         // 3. Sắp xếp danh sách theo giá tăng dần (dùng Collections.sort hoặc Comparator)
 
+        System.out.println("DS giá tăng dần:  ");
         Collections.sort(productRepository.findAll(), (a, b) -> a.getPrice() > b.getPrice() ? 1 : -1);
         for (Product product1 : productRepository.findAll()) {
             product1.displayInfo();
